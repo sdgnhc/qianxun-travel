@@ -1,0 +1,44 @@
+[
+  {
+    "id": 1,
+    "username": "admin",
+    "nickname": "管理员",
+    "email": "admin@example.com",
+    "phone": "13800000001",
+    "password": "234eef27122a5a5936d0bf7430005a810c99146214dffacd1b18328d8f6cae25",
+    "salt": "qianxun2026",
+    "avatar": "images/avatar-1.svg",
+    "bio": "千寻旅记平台管理员",
+    "role": "admin",
+    "status": 1,
+    "createdAt": "2026-11-01 09:00:00"
+  },
+  {
+    "id": 2,
+    "username": "zhangsan",
+    "nickname": "张三",
+    "email": "zhangsan@example.com",
+    "phone": "13800000002",
+    "password": "33aeaadef480822ca0784764001384c96c80edea26536ebea3fc160d6d83c7e1",
+    "salt": "qianxun2026",
+    "avatar": "images/avatar-2.svg",
+    "bio": "旅行笔记爱好者",
+    "role": "user",
+    "status": 1,
+    "createdAt": "2026-11-03 10:20:00"
+  },
+  {
+    "id": 3,
+    "username": "lisi",
+    "nickname": "李四",
+    "email": "lisi@example.com",
+    "phone": "13800000003",
+    "password": "33aeaadef480822ca0784764001384c96c80edea26536ebea3fc160d6d83c7e1",
+    "salt": "qianxun2026",
+    "avatar": "images/avatar-3.svg",
+    "bio": "喜欢拍照的旅行者",
+    "role": "user",
+    "status": 1,
+    "createdAt": "2026-11-06 15:12:00"
+  }
+]

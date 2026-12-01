@@ -1,0 +1,156 @@
+[
+  {
+    "id": 1,
+    "travelId": 1,
+    "userId": 3,
+    "nickname": "李四",
+    "avatar": "images/avatar-3.svg",
+    "content": "茅家埠那段真的安静，上周按这个路线走了一遍，中午在茶农家吃饭很值。",
+    "rating": 5,
+    "status": 1,
+    "createdAt": "2026-12-01 10:20:00"
+  },
+  {
+    "id": 2,
+    "travelId": 1,
+    "userId": 2,
+    "nickname": "张三",
+    "avatar": "images/avatar-2.svg",
+    "content": "周末断桥确实人太多，建议改成工作日的清晨出发。",
+    "rating": 4,
+    "status": 1,
+    "createdAt": "2026-12-02 08:05:00"
+  },
+  {
+    "id": 3,
+    "travelId": 2,
+    "userId": 2,
+    "nickname": "张三",
+    "avatar": "images/avatar-2.svg",
+    "content": "榆林窟确实宝藏，讲解员讲了两小时，人很少。",
+    "rating": 5,
+    "status": 1,
+    "createdAt": "2026-11-29 19:30:00"
+  },
+  {
+    "id": 4,
+    "travelId": 3,
+    "userId": 3,
+    "nickname": "李四",
+    "avatar": "images/avatar-3.svg",
+    "content": "后海的浪适合新手，第一次就站起来了，教练很有耐心。",
+    "rating": 5,
+    "status": 1,
+    "createdAt": "2026-11-26 21:12:00"
+  },
+  {
+    "id": 5,
+    "travelId": 4,
+    "userId": 2,
+    "nickname": "张三",
+    "avatar": "images/avatar-2.svg",
+    "content": "玉林路的火锅店排队太久了，建议下午四点去取号。",
+    "rating": 4,
+    "status": 1,
+    "createdAt": "2026-11-23 22:40:00"
+  },
+  {
+    "id": 6,
+    "travelId": 5,
+    "userId": 3,
+    "nickname": "李四",
+    "avatar": "images/avatar-3.svg",
+    "content": "环湖骑行两天有点累，但双廊的日落完全值得。",
+    "rating": 5,
+    "status": 1,
+    "createdAt": "2026-11-21 09:15:00"
+  },
+  {
+    "id": 7,
+    "travelId": 6,
+    "userId": 2,
+    "nickname": "张三",
+    "avatar": "images/avatar-2.svg",
+    "content": "西街的润饼菜太好吃了，一次吃了两份。",
+    "rating": 5,
+    "status": 1,
+    "createdAt": "2026-11-19 18:02:00"
+  },
+  {
+    "id": 8,
+    "travelId": 7,
+    "userId": 3,
+    "nickname": "李四",
+    "avatar": "images/avatar-3.svg",
+    "content": "星空露营这个体验太惊艳了，就是晚上有点冷要带睡袋。",
+    "rating": 5,
+    "status": 1,
+    "createdAt": "2026-11-16 07:21:00"
+  },
+  {
+    "id": 9,
+    "travelId": 8,
+    "userId": 2,
+    "nickname": "张三",
+    "avatar": "images/avatar-2.svg",
+    "content": "颐和路的梧桐树秋天真的美，散步路线很合理。",
+    "rating": 5,
+    "status": 1,
+    "createdAt": "2026-11-13 20:45:00"
+  },
+  {
+    "id": 10,
+    "travelId": 9,
+    "userId": 3,
+    "nickname": "李四",
+    "avatar": "images/avatar-3.svg",
+    "content": "滴水丹屏的日落是这趟行程的最佳瞬间。",
+    "rating": 4,
+    "status": 1,
+    "createdAt": "2026-11-09 17:30:00"
+  },
+  {
+    "id": 11,
+    "travelId": 10,
+    "userId": 2,
+    "nickname": "张三",
+    "avatar": "images/avatar-2.svg",
+    "content": "洒金桥的腊汁肉确实比回民街主街好吃，人也少。",
+    "rating": 5,
+    "status": 1,
+    "createdAt": "2026-11-06 19:10:00"
+  },
+  {
+    "id": 12,
+    "travelId": 11,
+    "userId": 3,
+    "nickname": "李四",
+    "avatar": "images/avatar-3.svg",
+    "content": "晒秋平台的照片很出片，清晨的光线是最好的。",
+    "rating": 5,
+    "status": 1,
+    "createdAt": "2026-11-03 08:40:00"
+  },
+  {
+    "id": 13,
+    "travelId": 12,
+    "userId": 2,
+    "nickname": "张三",
+    "avatar": "images/avatar-2.svg",
+    "content": "沙坡尾的市集很适合周末去，喝了杯手冲咖啡。",
+    "rating": 4,
+    "status": 1,
+    "createdAt": "2026-10-31 16:20:00"
+  },
+  {
+    "id": 14,
+    "travelId": 4,
+    "userId": 3,
+    "nickname": "李四",
+    "avatar": "images/avatar-3.svg",
+    "content": "奎星楼街的苍蝇馆子确实便宜，人均三十吃到撑。",
+    "rating": 5,
+    "status": 0,
+    "createdAt": "2026-11-24 12:30:00"
+  }
+]

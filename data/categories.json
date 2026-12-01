@@ -1,0 +1,7 @@
+[
+  { "id": 1, "name": "城市漫步", "slug": "citywalk", "icon": "trail", "sort": 1, "status": 1, "description": "在城市里慢慢走，寻找巷子里的生活气息和隐藏小店" },
+  { "id": 2, "name": "自然风光", "slug": "nature", "icon": "mountain", "sort": 2, "status": 1, "description": "山川湖海与森林雪原，适合喜欢大景的旅行者" },
+  { "id": 3, "name": "海岛度假", "slug": "island", "icon": "sun", "sort": 3, "status": 1, "description": "阳光、沙滩与浮潜，慢节奏的海边假期攻略" },
+  { "id": 4, "name": "人文古迹", "slug": "culture", "icon": "landmark", "sort": 4, "status": 1, "description": "古城、寺庙与博物馆，穿越时间的人文之旅" },
+  { "id": 5, "name": "美食探店", "slug": "food", "icon": "food", "sort": 5, "status": 1, "description": "按城市和口味整理的本地美食地图" }
+]
