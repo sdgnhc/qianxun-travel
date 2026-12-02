@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<!--
+  千寻旅记 · 首页（一级页面）
+功能：Banner 轮播、分类入口、编辑推荐、榜单 tab、行程规划入口、Canvas 粒子背景
+  姓名：______  学号：______  时间：2026-12-10
+  
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>千寻旅记 · 发现真实旅行者分享的旅行攻略</title>
+  <meta name="description" content="千寻旅记是一个由旅行者共同维护的目的地攻略平台，提供城市漫步、自然风光、海岛度假、人文古迹与美食探店攻略。">
+  <link rel="icon" href="images/pin.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/qianxun.css">
+  <link rel="stylesheet" href="css/qianxun-iconfont.css">
+</head>
+<body data-nav="index">
+  <header class="qx-header" id="qx-header"></header>
+
+  <main>
+    <!-- 首屏：轮播 + 侧边数据/榜单 -->
+    <section class="qx-hero">
+      <canvas class="qx-hero__canvas" id="qx-hero-canvas"></canvas>
+      <div class="qx-container qx-hero__inner">
+        <div class="qx-carousel" id="qx-carousel">
+          <div class="qx-carousel__track"></div>
+          <button class="qx-carousel__arrow qx-carousel__arrow--prev" aria-label="上一张">‹</button>
+          <button class="qx-carousel__arrow qx-carousel__arrow--next" aria-label="下一张">›</button>
+          <div class="qx-carousel__dots"></div>
+        </div>
+        <aside class="qx-hero__side">
+          <div class="qx-stat-card qx-reveal">
+            <div class="qx-stat-card__item">
+              <div class="qx-stat-card__num" data-count="0" id="qx-stat-travels">0</div>
+              <div class="qx-stat-card__label">篇攻略</div>
+            </div>
+            <div class="qx-stat-card__item">
+              <div class="qx-stat-card__num" data-count="0" id="qx-stat-views">0</div>
+              <div class="qx-stat-card__label">次阅读</div>
+            </div>
+            <div class="qx-stat-card__item">
+              <div class="qx-stat-card__num" data-count="5" id="qx-stat-cats">5</div>
+              <div class="qx-stat-card__label">个分类</div>
+            </div>
+          </div>
+          <div class="qx-rank qx-reveal" id="qx-rank">
+            <div class="qx-tabs">
+              <button class="qx-tabs__btn is-active" data-tab="hot">热门榜单</button>
+              <button class="qx-tabs__btn" data-tab="fav">收藏榜单</button>
+            </div>
+            <div data-panel="hot"><ol class="qx-rank__list" id="qx-rank-hot"></ol></div>
+            <div data-panel="fav" class="qx-hidden"><ol class="qx-rank__list" id="qx-rank-fav"></ol></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 分类入口 -->
+    <section class="qx-section">
+      <div class="qx-container">
+        <div class="qx-section__head">
+          <h2 class="qx-section__title">按兴趣出发<small>Explore by Interest</small></h2>
+          <a class="qx-section__more" href="travel-list.html">查看全部攻略 →</a>
+        </div>
+        <div class="qx-cats" id="qx-cats"></div>
+      </div>
+    </section>
+
+    <!-- 编辑推荐 -->
+    <section class="qx-section">
+      <div class="qx-container">
+        <div class="qx-section__head">
+          <h2 class="qx-section__title">编辑推荐<small>Editor's Picks</small></h2>
+          <a class="qx-section__more" href="travel-list.html?sort=hot">更多人都在看 →</a>
+        </div>
+        <div class="qx-grid qx-grid--3" id="qx-recommend"></div>
+      </div>
+    </section>
+
+    <!-- 最新攻略 + 行程规划入口 -->
+    <section class="qx-section">
+      <div class="qx-container">
+        <div class="qx-section__head">
+          <h2 class="qx-section__title">最新攻略<small>Latest Stories</small></h2>
+          <a class="qx-section__more" href="travel-list.html">浏览全部 →</a>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 360px;gap:26px;align-items:start">
+          <div class="qx-grid" id="qx-latest" style="grid-template-columns:repeat(2,1fr)"></div>
+          <aside class="qx-card qx-reveal" style="padding:26px;background:linear-gradient(150deg,#115e59,#0d9488 60%,#38bdf8)">
+            <h3 style="color:#fff;font-size:20px;line-height:1.5">不知道去哪？<br>让 AI 帮你排一份行程</h3>
+            <p style="color:rgba(255,255,255,.85);font-size:14px;margin:10px 0 20px">输入目的地、天数和预算，30 秒生成每日安排与预算建议。</p>
+            <a class="qx-btn qx-btn--accent qx-btn--block qx-pulse" href="planner.html">开始规划行程</a>
+            <a class="qx-btn qx-btn--ghost qx-btn--block" href="assistant.html" style="margin-top:10px;color:#fff;border-color:rgba(255,255,255,.6)">和 AI 行程助手聊聊</a>
+            <div style="margin-top:26px;display:flex;gap:10px;align-items:center;color:rgba(255,255,255,.75);font-size:13px">
+              本平台由课程三级项目实现 · 数据接口真实驱动
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 平台承诺 -->
+    <section class="qx-section">
+      <div class="qx-container">
+        <div class="qx-steps">
+          <div class="qx-step qx-reveal"><h4>真实目的地数据</h4><p>所有攻略内容来自本地 JSON 数据接口，列表与详情均由接口渲染。</p></div>
+          <div class="qx-step qx-reveal"><h4>可执行的行程</h4><p>行程规划器按天数与预算生成每日安排，预算拆解一目了然。</p></div>
+          <div class="qx-step qx-reveal"><h4>大模型出行顾问</h4><p>AI 行程助手在服务端调用大模型，帮你把模糊的想法整理成计划。</p></div>
+          <div class="qx-step qx-reveal"><h4>内容可控可管理</h4><p>管理员可在后台维护攻略、分类、用户与评论，仪表盘实时统计。</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="qx-footer" id="qx-footer"></footer>
+
+  <script src="js/qianxun-common.js"></script>
+  <script src="js/qianxun-index.js"></script>
+</body>
+</html>
