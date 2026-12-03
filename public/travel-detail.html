@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<!--
+  千寻旅记 · 攻略详情页（三级页面）
+核心：URL 传参 ?id= 调用详情接口；收藏、评论、相关推荐、阅读进度条
+  姓名：______  学号：______  时间：2026-12-10
+  
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>攻略详情 · 千寻旅记</title>
+  <link rel="icon" href="images/pin.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/qianxun.css">
+  <link rel="stylesheet" href="css/qianxun-iconfont.css">
+</head>
+<body data-nav="detail">
+  <header class="qx-header" id="qx-header"></header>
+  <div id="qx-progress" style="position:fixed;top:72px;left:0;height:3px;background:linear-gradient(90deg,#0f766e,#38bdf8);width:0;z-index:110;transition:width .1s linear"></div>
+
+  <main class="qx-container">
+    <nav class="qx-crumb" style="margin:22px 0 0;color:#64748b"><a href="index.html">首页</a> / <a href="travel-list.html" id="qx-crumb-list">旅行攻略</a> / <span id="qx-crumb-current">详情</span></nav>
+
+    <div class="qx-detail">
+      <article class="qx-article" id="qx-article">
+        <div class="qx-skeleton" style="height:40px;width:70%;margin-bottom:18px"></div>
+        <div class="qx-skeleton" style="height:320px"></div>
+      </article>
+      <aside>
+        <div class="qx-side-card">
+          <h4>攻略速览</h4>
+          <dl id="qx-facts" style="margin:0"></dl>
+        </div>
+        <div class="qx-side-card">
+          <h4>相关推荐</h4>
+          <ul class="qx-related" id="qx-related"></ul>
+        </div>
+        <div class="qx-side-card qx-float" style="background:linear-gradient(150deg,#115e59,#0d9488)">
+          <h4 style="color:#fff">行程太长看不完？</h4>
+          <p style="color:rgba(255,255,255,.85);font-size:13px;margin-bottom:14px">把这篇攻略的关键信息交给 AI，让它帮你排一份日程。</p>
+          <a class="qx-btn qx-btn--accent qx-btn--sm" href="assistant.html">去问 AI 助手</a>
+        </div>
+      </aside>
+    </div>
+
+    <section class="qx-comments" id="qx-comments">
+      <div class="qx-comments__head">
+        <h3>游记点评 <span class="qx-text-muted" id="qx-comment-count" style="font-size:14px;font-weight:400"></span></h3>
+        <span class="qx-text-muted" style="font-size:13px">与作者和其他旅行者交流</span>
+      </div>
+      <form class="qx-comment-form" id="qx-comment-form">
+        <textarea id="qx-comment-input" maxlength="200" placeholder="写下你的旅行感受或补充信息（最多 200 字）"></textarea>
+        <div style="display:flex;gap:10px;align-items:center">
+          <label style="font-size:13px;color:#64748b">评分：
+            <select class="qx-select" id="qx-comment-rating">
+              <option value="5">★★★★★</option>
+              <option value="4">★★★★☆</option>
+              <option value="3">★★★☆☆</option>
+              <option value="2">★★☆☆☆</option>
+              <option value="1">★☆☆☆☆</option>
+            </select>
+          </label>
+          <span style="margin-left:auto;font-size:12px;color:#94a3b8" id="qx-comment-tip"></span>
+          <button class="qx-btn qx-btn--sm" type="submit">发表评论</button>
+        </div>
+      </form>
+      <div id="qx-comment-list"></div>
+    </section>
+  </main>
+
+  <footer class="qx-footer" id="qx-footer"></footer>
+
+  <script src="js/qianxun-common.js"></script>
+  <script src="js/qianxun-detail.js"></script>
+</body>
+</html>
