@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<!--
+  千寻旅记 · AI 行程助手
+功能：调用 /api/llm/chat，由服务端请求大模型（前端不保存密钥）
+  姓名：______  学号：______  时间：2026-12-10
+  
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI 行程助手 · 千寻旅记</title>
+  <link rel="icon" href="images/pin.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/qianxun.css">
+  <link rel="stylesheet" href="css/qianxun-iconfont.css">
+</head>
+<body data-nav="assistant.html">
+  <header class="qx-header" id="qx-header"></header>
+
+  <main>
+    <section class="qx-page-head">
+      <div class="qx-container">
+        <div class="qx-crumb"><a href="index.html">首页</a> / AI 行程助手</div>
+        <h1>AI 行程助手</h1>
+        <p>大模型帮你把“想去哪里、几天、多少钱”整理成一条能走的路线</p>
+      </div>
+    </section>
+
+    <div class="qx-container">
+      <div class="qx-chat">
+        <aside class="qx-chat__side">
+          <h4>试试这样问</h4>
+          <button class="qx-chat__prompt" data-q="大理 4 天，预算 3000 元，喜欢骑行和安静的地方，帮我排一下">大理 4 天骑行慢生活怎么排？</button>
+          <button class="qx-chat__prompt" data-q="第一次去成都，3 天想吃遍本地小吃，怎么安排比较合理？">成都 3 天小吃路线</button>
+          <button class="qx-chat__prompt" data-q="敦煌 4 天自驾，重点是莫高窟和沙漠日落，预算 4000 元">敦煌 4 天自驾行程</button>
+          <button class="qx-chat__prompt" data-q="带父母去三亚 5 天，节奏慢一些，有哪些注意事项？">带父母去三亚 5 天</button>
+          <h4 style="margin-top:22px">关于这个助手</h4>
+          <p class="qx-text-muted" style="font-size:13px">请求由服务端转发到大模型接口，前端不包含任何密钥；未配置密钥时会自动使用离线规则版回答，保证页面可用。</p>
+        </aside>
+
+        <section class="qx-chat__main">
+          <div class="qx-chat__head">
+            <img src="images/icon-ai.svg" alt="">
+            <div>
+              <div style="font-weight:700">千寻 AI 行程助手</div>
+              <div style="font-size:12px;color:#64748b" id="qx-chat-status">在线 · 需要登录后使用</div>
+            </div>
+          </div>
+          <div class="qx-chat__body" id="qx-chat-body">
+            <div class="qx-msg">
+              <img class="qx-msg__avatar" src="images/icon-ai.svg" alt="">
+              <div class="qx-msg__bubble">你好，我是千寻行程助手。告诉我你的目的地、天数、预算和偏好，我会给出每日安排与注意事项。<br>例如：“大理 4 天，预算 3000 元，喜欢骑行”。</div>
+            </div>
+          </div>
+          <form class="qx-chat__form" id="qx-chat-form">
+            <textarea id="qx-chat-input" maxlength="300" placeholder="输入你的旅行需求，Enter 发送，Shift + Enter 换行"></textarea>
+            <button class="qx-btn" type="submit" id="qx-chat-send">发送</button>
+          </form>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="qx-footer" id="qx-footer"></footer>
+
+  <script src="js/qianxun-common.js"></script>
+  <script src="js/qianxun-assistant.js"></script>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<!--
+  千寻旅记 · 行程规划页
+功能：提交目的地/天数/预算/风格，调用 /api/planner 生成每日行程
+  姓名：______  学号：______  时间：2026-12-10
+  
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>行程规划 · 千寻旅记</title>
+  <link rel="icon" href="images/pin.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/qianxun.css">
+  <link rel="stylesheet" href="css/qianxun-iconfont.css">
+</head>
+<body data-nav="planner.html">
+  <header class="qx-header" id="qx-header"></header>
+
+  <main>
+    <section class="qx-page-head">
+      <div class="qx-container">
+        <div class="qx-crumb"><a href="index.html">首页</a> / 行程规划</div>
+        <h1>把想法变成一份可执行的行程</h1>
+        <p>输入目的地、天数和预算，系统按行程规则给出每日安排与预算建议</p>
+      </div>
+    </section>
+
+    <div class="qx-container" style="margin-top:0">
+      <div class="qx-planner">
+        <form class="qx-planner__form" id="qx-planner-form">
+          <h3>行程参数</h3>
+          <div class="qx-field">
+            <label for="qx-p-city">目的地</label>
+            <input id="qx-p-city" value="杭州" placeholder="例如：大理、成都、敦煌">
+          </div>
+          <div class="qx-field">
+            <label for="qx-p-days">天数</label>
+            <input id="qx-p-days" type="number" min="1" max="10" value="3">
+          </div>
+          <div class="qx-field">
+            <label for="qx-p-budget">总预算（元）</label>
+            <input id="qx-p-budget" type="number" min="200" step="100" value="3000">
+          </div>
+          <div class="qx-field">
+            <label for="qx-p-style">旅行风格</label>
+            <select class="qx-select" id="qx-p-style" style="width:100%;height:46px">
+              <option value="citywalk">城市漫步</option>
+              <option value="nature">自然风光</option>
+              <option value="island">海岛度假</option>
+              <option value="culture">人文古迹</option>
+              <option value="food">美食探店</option>
+            </select>
+          </div>
+          <button class="qx-btn qx-btn--block qx-btn--lg" type="submit" id="qx-p-submit">生成行程</button>
+          <p class="qx-text-muted" style="font-size:12px;margin-top:12px">规划结果来自 /api/planner 接口，可复制后发给同伴。</p>
+        </form>
+
+        <section class="qx-planner__out" id="qx-planner-out">
+          <div class="qx-empty">
+            <i class="qx-icon qx-icon-calendar" style="width:56px;height:56px;opacity:.5" aria-hidden="true"></i>
+            <p>填写左侧参数后点击“生成行程”</p>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="qx-footer" id="qx-footer"></footer>
+
+  <script src="js/qianxun-common.js"></script>
+  <script src="js/qianxun-planner.js"></script>
+</body>
+</html>
