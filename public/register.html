@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<!--
+  千寻旅记 · 注册页
+功能：注册表单校验、密码强度提示、注册后自动登录
+  姓名：______  学号：______  时间：2026-12-10
+  
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>注册 · 千寻旅记</title>
+  <link rel="icon" href="images/pin.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/qianxun.css">
+  <link rel="stylesheet" href="css/qianxun-iconfont.css">
+</head>
+<body data-nav="register">
+  <header class="qx-header" id="qx-header"></header>
+
+  <main class="qx-container">
+    <div class="qx-auth">
+      <aside class="qx-auth__aside">
+        <h2>加入千寻旅记<br>把你的路线留给下一位旅行者</h2>
+        <p>注册即可发表点评、收藏攻略、保存 AI 行程，与更多旅行者交换见闻。</p>
+        <ul class="qx-auth__points">
+          <li><i class="qx-icon qx-icon-user" aria-hidden="true"></i> 个人主页展示你的收藏与点评</li>
+          <li><i class="qx-icon qx-icon-map" aria-hidden="true"></i> 攻略数据全部来自本地接口</li>
+          <li><i class="qx-icon qx-icon-setting" aria-hidden="true"></i> 密码在服务端加盐存储，安全可靠</li>
+        </ul>
+      </aside>
+      <section class="qx-auth__form">
+        <h1>创建账号</h1>
+        <p class="qx-text-muted">已有账号？<a href="login.html" style="color:var(--qx-primary);font-weight:600">直接登录</a></p>
+        <form id="qx-register-form" novalidate>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+            <div class="qx-field">
+              <label for="qx-r-username">用户名</label>
+              <input id="qx-r-username" placeholder="3-16 位字母/数字/下划线" autocomplete="username">
+              <div class="qx-field__msg" data-msg="username"></div>
+            </div>
+            <div class="qx-field">
+              <label for="qx-r-nickname">昵称</label>
+              <input id="qx-r-nickname" placeholder="2-12 位" autocomplete="nickname">
+              <div class="qx-field__msg" data-msg="nickname"></div>
+            </div>
+          </div>
+          <div class="qx-field">
+            <label for="qx-r-email">邮箱</label>
+            <input id="qx-r-email" type="email" placeholder="用于接收行程提醒（选填）" autocomplete="email">
+            <div class="qx-field__msg" data-msg="email"></div>
+          </div>
+          <div class="qx-field">
+            <label for="qx-r-phone">手机号</label>
+            <input id="qx-r-phone" placeholder="11 位手机号" autocomplete="tel">
+            <div class="qx-field__msg" data-msg="phone"></div>
+          </div>
+          <div class="qx-field">
+            <label for="qx-r-password">密码</label>
+            <input id="qx-r-password" type="password" placeholder="6-20 位，建议包含字母与数字" autocomplete="new-password">
+            <div class="qx-strength" id="qx-strength" data-level="0"><i></i><i></i><i></i></div>
+            <div class="qx-field__msg" data-msg="password"></div>
+          </div>
+          <div class="qx-field">
+            <label for="qx-r-confirm">确认密码</label>
+            <input id="qx-r-confirm" type="password" placeholder="再次输入密码" autocomplete="new-password">
+            <div class="qx-field__msg" data-msg="confirm"></div>
+          </div>
+          <div class="qx-field" style="margin-bottom:10px">
+            <label class="qx-checkbox" style="font-weight:400"><input type="checkbox" id="qx-r-agree"> 我已阅读并同意 <a href="about.html" style="color:var(--qx-primary)">用户协议</a> 与隐私说明</label>
+            <div class="qx-field__msg" data-msg="agree"></div>
+          </div>
+          <button class="qx-btn qx-btn--block qx-btn--lg" type="submit" id="qx-register-submit">注册并登录</button>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <footer class="qx-footer" id="qx-footer"></footer>
+
+  <script src="js/qianxun-common.js"></script>
+  <script src="js/qianxun-auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<!--
+  千寻旅记 · 登录页
+功能：用户名/密码正则校验、Canvas 图形验证码、token 保存与回跳
+  姓名：______  学号：______  时间：2026-12-10
+  
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>登录 · 千寻旅记</title>
+  <link rel="icon" href="images/pin.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/qianxun.css">
+  <link rel="stylesheet" href="css/qianxun-iconfont.css">
+</head>
+<body data-nav="login">
+  <header class="qx-header" id="qx-header"></header>
+
+  <main class="qx-container">
+    <div class="qx-auth">
+      <aside class="qx-auth__aside">
+        <h2>欢迎回来，<br>继续你的下一段旅程</h2>
+        <p>登录后可收藏攻略、发表点评、保存行程，AI 助手也会记住你的偏好。</p>
+        <ul class="qx-auth__points">
+          <li><i class="qx-icon qx-icon-heart" aria-hidden="true"></i> 收藏你想去的每一个地方</li>
+          <li><i class="qx-icon qx-icon-calendar" aria-hidden="true"></i> 行程规划结果一键保存</li>
+          <li><i class="qx-icon qx-icon-ai" aria-hidden="true"></i> 大模型助手推荐更符合你口味的路线</li>
+        </ul>
+      </aside>
+      <section class="qx-auth__form">
+        <h1>登录千寻旅记</h1>
+        <p class="qx-text-muted">还没有账号？<a href="register.html" style="color:var(--qx-primary);font-weight:600">立即注册</a></p>
+        <div class="qx-form-alert qx-hidden" id="qx-login-alert"></div>
+        <form id="qx-login-form" novalidate>
+          <div class="qx-field">
+            <label for="qx-username">用户名</label>
+            <div class="qx-field__control"><input id="qx-username" name="username" autocomplete="username" placeholder="请输入用户名（3-16 位字母、数字或下划线）"></div>
+            <div class="qx-field__msg" data-msg="username"></div>
+          </div>
+          <div class="qx-field">
+            <label for="qx-password">密码</label>
+            <div class="qx-field__control"><input id="qx-password" name="password" type="password" autocomplete="current-password" placeholder="请输入密码（6-20 位）"></div>
+            <div class="qx-field__msg" data-msg="password"></div>
+          </div>
+          <div class="qx-field qx-field--captcha">
+            <div>
+              <label for="qx-captcha">验证码</label>
+              <div class="qx-field__control"><input id="qx-captcha" name="captcha" maxlength="4" placeholder="点击右侧图片可刷新" style="text-transform:uppercase"></div>
+              <div class="qx-field__msg" data-msg="captcha"></div>
+            </div>
+            <canvas class="qx-captcha-img" id="qx-captcha-img" width="130" height="46" title="点击刷新验证码"></canvas>
+          </div>
+          <div class="qx-form-row">
+            <label class="qx-checkbox"><input type="checkbox" id="qx-remember" checked> 记住登录状态</label>
+            <a href="javascript:;" onclick="qxUtil.toast('演示项目暂不支持找回密码，可使用下方测试账号')" style="color:var(--qx-primary)">忘记密码？</a>
+          </div>
+          <button class="qx-btn qx-btn--block qx-btn--lg" type="submit" id="qx-login-submit">登录</button>
+        </form>
+        <div class="qx-login__tip">
+          测试账号：<b>admin</b> / admin123（管理员）；<b>zhangsan</b> / 123456（普通用户）<br>
+          密码在服务端以 SHA-256 加盐后存储，接口返回的 token 保存在 localStorage 中。
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="qx-footer" id="qx-footer"></footer>
+
+  <script src="js/qianxun-common.js"></script>
+  <script src="js/qianxun-auth.js"></script>
+</body>
+</html>
