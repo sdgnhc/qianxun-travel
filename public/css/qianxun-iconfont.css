@@ -1,0 +1,37 @@
+@font-face {
+  font-family: "qx-iconfont";
+  src: url("../fonts/qianxun-iconfont.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: block;
+}
+.qx-icon, .qx-icon:before, [class*="qx-icon-"] { font-family: "qx-iconfont"; font-style: normal; font-weight: normal; -webkit-font-smoothing: antialiased; font-variant: normal; }
+.qx-icon { display: inline-block; line-height: 1; }
+.qx-icon-home:before { content: "\e001"; }
+.qx-icon-search:before { content: "\e002"; }
+.qx-icon-map:before { content: "\e003"; }
+.qx-icon-calendar:before { content: "\e004"; }
+.qx-icon-ai:before { content: "\e005"; }
+.qx-icon-user:before { content: "\e006"; }
+.qx-icon-like:before { content: "\e007"; }
+.qx-icon-eye:before { content: "\e008"; }
+.qx-icon-comment:before { content: "\e009"; }
+.qx-icon-heart:before { content: "\e00a"; }
+.qx-icon-clock:before { content: "\e00b"; }
+.qx-icon-pin:before { content: "\e00c"; }
+.qx-icon-wallet:before { content: "\e00d"; }
+.qx-icon-trail:before { content: "\e00e"; }
+.qx-icon-mountain:before { content: "\e00f"; }
+.qx-icon-sun:before { content: "\e010"; }
+.qx-icon-landmark:before { content: "\e011"; }
+.qx-icon-food:before { content: "\e012"; }
+.qx-icon-play:before { content: "\e013"; }
+.qx-icon-logout:before { content: "\e014"; }
+.qx-icon-edit:before { content: "\e015"; }
+.qx-icon-trash:before { content: "\e016"; }
+.qx-icon-plus:before { content: "\e017"; }
+.qx-icon-dashboard:before { content: "\e018"; }
+.qx-icon-arrow:before { content: "\e019"; }
+.qx-icon-send:before { content: "\e01a"; }
+.qx-icon-refresh:before { content: "\e01b"; }
+.qx-icon-setting:before { content: "\e01c"; }
