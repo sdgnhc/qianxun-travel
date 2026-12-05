@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<!--
+  千寻旅记 · 后台 · 攻略管理
+  姓名：______  学号：______  时间：2026-12-10
+  功能：列表、搜索、分页、新增、编辑、删除
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>攻略管理 · 千寻旅记管理后台</title>
+  <link rel="icon" href="../images/pin.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/qianxun.css">
+  <link rel="stylesheet" href="../css/qianxun-admin.css">
+  <link rel="stylesheet" href="../css/qianxun-iconfont.css">
+</head>
+<body>
+  <div class="qx-admin">
+    <aside class="qx-admin__side">
+      <div class="qx-admin__brand"><span class="qx-logo__mark" style="width:32px;height:32px;font-size:15px">千</span> 千寻后台</div>
+      <nav class="qx-admin__nav" id="qx-admin-nav">
+        <a href="index.html" data-nav="index">仪表盘</a>
+        <a href="travels.html" data-nav="travels">攻略管理</a>
+        <a href="categories.html" data-nav="categories">分类管理</a>
+        <a href="users.html" data-nav="users">用户管理</a>
+        <a href="comments.html" data-nav="comments">评论管理</a>
+        <a href="../index.html" style="margin-top:18px;border-top:1px solid #1e293b;padding-top:14px">← 返回前台</a>
+      </nav>
+    </aside>
+    <main class="qx-admin__main">
+      <div class="qx-admin__bar">
+        <h1>__TITLE__</h1>
+        <div class="qx-admin__user">
+          <span class="qx-text-muted" id="qx-admin-name"></span>
+          <button class="qx-btn qx-btn--ghost qx-btn--sm" id="qx-admin-logout">退出登录</button>
+        </div>
+      </div>
+      <div class="qx-panel-box" style="margin-top:0">
+        <div class="qx-toolbar" id="qx-toolbar">
+          <input id="qx-search" type="search" placeholder="搜索标题 / 城市 / 作者"><select id="qx-category"><option value="0">全部分类</option></select><button class="qx-btn qx-btn--sm qx-spacer" id="qx-add">+ 新增攻略</button>
+        </div>
+        <div style="overflow:auto">
+          <table class="qx-table">
+            <thead><tr><th>编号</th><th>封面</th><th>标题</th><th>分类</th><th>城市</th><th>天数</th><th>预算</th><th>浏览</th><th>作者</th><th>推荐</th><th>发布时间</th><th>操作</th></tr></thead>
+            <tbody id="qx-rows"><tr><td colspan="20" style="text-align:center;color:#94a3b8;padding:40px">加载中…</td></tr></tbody>
+          </table>
+        </div>
+        <div class="qx-pager" id="qx-page"></div>
+      </div>
+    </main>
+  </div>
+
+  <!-- 通用弹窗：新增 / 编辑表单 -->
+  <div class="qx-modal" id="qx-modal">
+    <div class="qx-modal__box">
+      <h3>编辑</h3>
+      <form novalidate></form>
+      <div class="qx-modal__foot">
+        <button class="qx-btn qx-btn--ghost qx-modal__cancel" type="button">取消</button>
+        <button class="qx-btn qx-modal__save" type="button" id="qx-modal-save">保存</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 通用弹窗：新增 / 编辑表单 -->
+  <div class="qx-modal" id="qx-modal">
+    <div class="qx-modal__box">
+      <h3>编辑</h3>
+      <form novalidate></form>
+      <div class="qx-modal__foot">
+        <button class="qx-btn qx-btn--ghost qx-modal__cancel" type="button">取消</button>
+        <button class="qx-btn qx-modal__save" type="button" id="qx-modal-save">保存</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/qianxun-common.js"></script>
+  <script src="../js/qianxun-admin.js"></script>
+  <script src="../js/qianxun-admin-travels.js"></script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<!--
+  千寻旅记 · 后台登录
+  姓名：______  学号：______  时间：2026-12-10
+  功能：管理员登录（role=admin 才能进入），未登录访问后台页面会被拦截
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>后台登录 · 千寻旅记</title>
+  <link rel="icon" href="../images/pin.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/qianxun.css">
+  <link rel="stylesheet" href="../css/qianxun-iconfont.css">
+  <link rel="stylesheet" href="../css/qianxun-admin.css">
+</head>
+<body>
+  <div class="qx-login">
+    <div class="qx-login__card">
+      <h1>千寻旅记 · 管理后台</h1>
+      <p>仅管理员可登录，所有管理接口均需要携带 token</p>
+      <div class="qx-form-alert qx-hidden" id="qx-admin-alert"></div>
+      <form id="qx-admin-login">
+        <div class="qx-field">
+          <label for="qx-a-user">管理员账号</label>
+          <input id="qx-a-user" placeholder="admin" autocomplete="username">
+        </div>
+        <div class="qx-field">
+          <label for="qx-a-pass">密码</label>
+          <input id="qx-a-pass" type="password" placeholder="请输入密码" autocomplete="current-password">
+        </div>
+        <div class="qx-field qx-field--captcha">
+          <div>
+            <label for="qx-a-cap">验证码</label>
+            <input id="qx-a-cap" maxlength="4" placeholder="点击图片刷新">
+          </div>
+          <canvas class="qx-captcha-img" id="qx-a-captcha" width="130" height="46"></canvas>
+        </div>
+        <button class="qx-btn qx-btn--block qx-btn--lg" type="submit">进入后台</button>
+      </form>
+      <div class="qx-login__tip">测试管理员：admin / admin123<br>未登录直接访问 admin/index.html 会被拦截并跳转到本页。</div>
+    </div>
+  </div>
+  <script src="../js/qianxun-common.js"></script>
+  <script src="../js/qianxun-auth.js"></script>
+  <script>
+    /* 后台登录：调用同一登录接口，校验 role === 'admin' */
+    document.addEventListener('DOMContentLoaded', () => {
+      const canvas = document.getElementById('qx-a-captcha');
+      qxCaptcha.draw(canvas);
+      canvas.addEventListener('click', () => qxCaptcha.draw(canvas));
+      const alertEl = document.getElementById('qx-admin-alert');
+      document.getElementById('qx-admin-login').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        alertEl.classList.add('qx-hidden');
+        try {
+          const data = await qxApi.post('/api/user/login', {
+            username: document.getElementById('qx-a-user').value.trim(),
+            password: document.getElementById('qx-a-pass').value,
+            captcha: document.getElementById('qx-a-cap').value.trim(),
+            captchaAnswer: qxCaptcha.value
+          });
+          if (data.user.role !== 'admin') {
+            qxAuth.clear();
+            alertEl.textContent = '该账号不是管理员，无权访问后台';
+            alertEl.classList.remove('qx-hidden');
+            return;
+          }
+          qxAuth.save(data.token, data.user);
+          location.href = 'index.html';
+        } catch (err) {
+          alertEl.textContent = err.message;
+          alertEl.classList.remove('qx-hidden');
+          qxCaptcha.draw(canvas);
+        }
+      });
+    });
+  </script>
+</body>
+</html>
