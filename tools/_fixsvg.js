@@ -1,0 +1,11 @@
+﻿const fs=require('fs');
+let s=fs.readFileSync('tools/svgToPolys.js','utf8');
+s=s.replace("    cur = [[px, py]];","    cur = { pts: [[px, py]] };");
+s=s.replace("    if (!cur) startLine(x, y);\n    cur.push([px, py]);","    if (!cur) startLine(x, y);\n    cur.pts.push([px, py]);");
+s=s.replace("      cur.push([\n        mt * mt * mt","      cur.pts.push([\n        mt * mt * mt");
+s=s.replace("      cur.push([mt * mt * x0","      cur.pts.push([mt * mt * x0");
+s=s.replace("          cur.push([sx, sy]);","          cur.pts.push([sx, sy]);");
+s=s.replace("  if (cur && cur.pts ? cur.pts.length > 1 : cur.length > 1) lines.push(cur.map ? cur : cur);","  if (cur && cur.pts.length > 1) lines.push(cur);");
+s=s.replace("  if (cur && cur.pts.length > 1) lines.push(cur);\n  return lines;","  if (cur && cur.pts.length > 1) lines.push(cur);\n  return lines.map((l) => l.pts);");
+fs.writeFileSync('tools/svgToPolys.js', s);
+console.log('adjusted');

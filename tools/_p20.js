@@ -1,0 +1,36 @@
+﻿const fs=require('fs');
+const src=fs.readFileSync('tools/buildIconfont.js','utf8');
+const s2=src.indexOf('  const sc2 = segCount * 2;');
+const cmapBlock = `  const cmap = Buffer.alloc(512 + 8 * segCount * 6);
+  /* cmap 头：一条编码记录（platform 3 / encoding 1，Microsoft Unicode BMP）指向 format 4 子表 */
+  cmap.writeUInt16BE(0, 0);
+  cmap.writeUInt16BE(1, 2);
+  cmap.writeUInt16BE(3, 4);
+  cmap.writeUInt16BE(1, 6);
+  cmap.writeUInt32BE(12, 8);
+  /* format 4 子表：每个图标单独成段，idDelta 直接映射到字形号，idRangeOffset 为 0 */
+  const sub = 12;
+  const sc2 = segCount * 2;
+  const ends = sorted.map((g) => g.code).concat([0xFFFF]);
+  const starts = ends.slice();
+  const deltas = starts.map((sp, i) => (sp === 0xFFFF ? 1 : (i + 1 - sp + 0x10000) & 0xFFFF));
+  const base = sub + 14;
+  cmap.writeUInt16BE(4, sub);
+  cmap.writeUInt16BE(16 + sc2 * 3 + 2, sub + 2);
+  cmap.writeUInt16BE(0, sub + 4);
+  cmap.writeUInt16BE(sc2, sub + 6);
+  cmap.writeUInt16BE(0, sub + 8);
+  cmap.writeUInt16BE(0, sub + 10);
+  cmap.writeUInt16BE(0, sub + 12);
+  ends.forEach((v, i) => cmap.writeUInt16BE(v, base - 2 + i * 2));
+  cmap.writeUInt16BE(0, base - 2 + sc2);
+  starts.forEach((sp, i) => cmap.writeUInt16BE(sp, base - 2 + sc2 * 2 + 2 + i * 2));
+  deltas.forEach((dl, i) => cmap.writeUInt16BE(dl, base - 2 + sc2 * 3 + 2 + i * 2));
+  starts.forEach((sp, i) => cmap.writeUInt16BE(0, base - 2 + sc2 * 4 + 2 + i * 2));
+  tables.cmap = cmap;
+`;
+const a=src.indexOf('  const cmap = Buffer.alloc(');
+const b=src.indexOf('  tables.cmap = cmap;')+'  tables.cmap = cmap;\n'.length;
+const out = src.slice(0,a) + cmapBlock + src.slice(b);
+fs.writeFileSync('tools/buildIconfont.js', out);
+console.log('replaced', a>0, b>a);

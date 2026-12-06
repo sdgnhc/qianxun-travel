@@ -1,0 +1,16 @@
+﻿const fs=require('fs');
+let l=fs.readFileSync('tools/buildIconfont.js','utf8').split(/\r?\n/);
+const set=(n,line)=>{l[n-1]=line;};
+set(322,'  cmap.writeUInt16BE(16 + sc2 * 5 + 2 + glyphIdArray.length * 2, sub + 2);');
+set(324,'  cmap.writeUInt16BE(4, sub + 6);');
+set(325,'  cmap.writeUInt16BE(4, sub + 8);');
+set(326,'  cmap.writeUInt16BE(2, sub + 10);');
+set(327,'  cmap.writeUInt16BE(sc2 * 5 + 2 - 4, sub + 12);');
+set(329,'  cmap.writeUInt16BE(0, base + sc2);');
+set(330,'  starts.forEach((sp, i) => cmap.writeUInt16BE(sp, base + sc2 * 3 + 2 + i * 2));');
+set(333,'    cmap.writeUInt16BE(0, base + sc2 * 4 + 2 + i * 2);');
+set(334,'    const ro = base + sc2 * 5 + 2 + i * 2;');
+set(339,'  glyphIdArray.forEach((gid, i) => cmap.writeUInt16BE(gid, base + sc2 * 6 + 2 + i * 2));');
+set(340,'  cmap.writeUInt16BE(0, base + sc2 * 6 + 2 + glyphIdArray.length * 2);');
+fs.writeFileSync('tools/buildIconfont.js', l.join('\n'));
+console.log(l.slice(314,341).map((x,i)=>(i+315)+': '+x).join('\n'));
