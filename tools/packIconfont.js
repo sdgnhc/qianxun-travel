@@ -1,13 +1,13 @@
 /**
  * 千寻旅记 · iconfont 字体打包（早期实验版本，已由 build_iconfont.py 取代）
- * 姓名：______  学号：______  时间：2026-12-10
+ * 姓名：林润臣  学号：24001010712  时间：2026-12-10
  *
  * 说明：保留开发过程记录，运行版字体以 build_iconfont.py 的产物为准。
  *
  */
 ﻿/**
  * 千寻旅记 · iconfont 字体打包器
- * 姓名：______  学号：______  时间：2026-12-01
+ * 姓名：林润臣  学号：24001010712  时间：2026-12-01
  *
  * 读取 tools/buildIconfont.js 生成的图标轮廓，写出 TrueType 字体（public/fonts/qianxun-iconfont.ttf）
  * 与对应的 CSS 类（public/css/qianxun-iconfont.css）。整个流程离线完成，不依赖任何第三方字体或 CDN。

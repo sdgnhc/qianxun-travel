@@ -1,6 +1,6 @@
 /*!
  * 千寻旅记 · 个人中心脚本
- * 姓名：______  学号：______  时间：2026-12-04
+ * 姓名：林润臣  学号：24001010712  时间：2026-12-04
  * 接口：/api/user/info、/api/user/profile、/api/favorites、/api/comments
  */
 'use strict';

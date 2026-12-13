@@ -1,6 +1,6 @@
 /*!
  * 千寻旅记 · 后台管理样式（在 qianxun.css 基础上覆盖）
- * 姓名：______  学号：______  时间：2026-12-05
+ * 姓名：林润臣  学号：24001010712  时间：2026-12-05
  */
 .qx-admin { display: grid; grid-template-columns: 224px minmax(0, 1fr); min-height: 100vh; background: #f1f5f9; }
 .qx-admin__side { background: #0f172a; color: #cbd5e1; padding: 22px 16px; position: sticky; top: 0; height: 100vh; }

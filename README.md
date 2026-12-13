@@ -1,128 +1,128 @@
-# 千寻旅记 · Travel Guide Platform
+﻿# 鍗冨鏃呰 路 Travel Guide Platform
 
-> 《高级网页设计 I》三级项目 · 网站设计与实现
-> 学号：______  姓名：______  发布时间：2026-12-10
+> 銆婇珮绾х綉椤佃璁?I銆嬩笁绾ч」鐩?路 缃戠珯璁捐涓庡疄鐜?
+> 瀛﹀彿锛?4001010712  濮撳悕锛氭灄娑﹁嚕  鍙戝竷鏃堕棿锛?026-12-10
 
-千寻旅记是一个面向真实旅行者的目的地攻略平台：用户可以按兴趣浏览攻略、查看行程详情、发表点评与收藏，也可以通过“行程规划器”和“AI 行程助手”把想法整理成可执行的行程；管理员可在后台维护攻略、分类、用户与评论，并在仪表盘查看统计数据。
+鍗冨鏃呰鏄竴涓潰鍚戠湡瀹炴梾琛岃€呯殑鐩殑鍦版敾鐣ュ钩鍙帮細鐢ㄦ埛鍙互鎸夊叴瓒ｆ祻瑙堟敾鐣ャ€佹煡鐪嬭绋嬭鎯呫€佸彂琛ㄧ偣璇勪笌鏀惰棌锛屼篃鍙互閫氳繃鈥滆绋嬭鍒掑櫒鈥濆拰鈥淎I 琛岀▼鍔╂墜鈥濇妸鎯虫硶鏁寸悊鎴愬彲鎵ц鐨勮绋嬶紱绠＄悊鍛樺彲鍦ㄥ悗鍙扮淮鎶ゆ敾鐣ャ€佸垎绫汇€佺敤鎴蜂笌璇勮锛屽苟鍦ㄤ华琛ㄧ洏鏌ョ湅缁熻鏁版嵁銆?
 
 ---
 
-## 一、项目概况
+## 涓€銆侀」鐩鍐?
 
-| 项目 | 内容 |
+| 椤圭洰 | 鍐呭 |
 | --- | --- |
-| 选题 | 自拟题目：旅行攻略平台（参考携程攻略、马蜂窝的信息组织方式，页面按原创原型重新设计） |
-| 所选端 | PC 端（视口宽度 ≥ 1280px） |
-| 后端路径 | 路径 C：本地 JSON 数据 + 模拟接口服务（Node.js 原生 http 模块，统一响应格式、真实 HTTP 状态码） |
-| 前台页面 | 首页、攻略列表、攻略详情、搜索、行程规划、AI 行程助手、登录、注册、个人中心、关于我们（10 页）+ 404 |
-| 后台页面 | 后台登录、仪表盘、攻略管理、分类管理、用户管理、评论管理 |
-| 前端接口 | 20+ 个（列表、详情、搜索、榜单、轮播、分类、评论、收藏、登录、注册、用户信息、行程规划、LLM 对话、后台统计与四类实体的增删改查） |
-| JavaScript 效果 | 轮播图、tab 选项卡、数字滚动计数、搜索过滤（防抖）、本地存储（收藏/搜索历史/行程草稿）、表单校验、滚动监听、搜索联想、Canvas 粒子背景、图形验证码、Canvas 图表等 10+ 个 |
-| 动画 | Canvas 粒子背景、transition 悬停反馈、animation 渐入/呼吸/浮动/加载骨架、进度条 |
-| 扩展技术 | 自研 iconfont 图标字体、Canvas 手写图表、服务端 LLM 调用、CDP 自动化截图与端到端自测 |
+| 閫夐 | 鑷嫙棰樼洰锛氭梾琛屾敾鐣ュ钩鍙帮紙鍙傝€冩惡绋嬫敾鐣ャ€侀┈铚傜獫鐨勪俊鎭粍缁囨柟寮忥紝椤甸潰鎸夊師鍒涘師鍨嬮噸鏂拌璁★級 |
+| 鎵€閫夌 | PC 绔紙瑙嗗彛瀹藉害 鈮?1280px锛?|
+| 鍚庣璺緞 | 璺緞 C锛氭湰鍦?JSON 鏁版嵁 + 妯℃嫙鎺ュ彛鏈嶅姟锛圢ode.js 鍘熺敓 http 妯″潡锛岀粺涓€鍝嶅簲鏍煎紡銆佺湡瀹?HTTP 鐘舵€佺爜锛?|
+| 鍓嶅彴椤甸潰 | 棣栭〉銆佹敾鐣ュ垪琛ㄣ€佹敾鐣ヨ鎯呫€佹悳绱€佽绋嬭鍒掋€丄I 琛岀▼鍔╂墜銆佺櫥褰曘€佹敞鍐屻€佷釜浜轰腑蹇冦€佸叧浜庢垜浠紙10 椤碉級+ 404 |
+| 鍚庡彴椤甸潰 | 鍚庡彴鐧诲綍銆佷华琛ㄧ洏銆佹敾鐣ョ鐞嗐€佸垎绫荤鐞嗐€佺敤鎴风鐞嗐€佽瘎璁虹鐞?|
+| 鍓嶇鎺ュ彛 | 20+ 涓紙鍒楄〃銆佽鎯呫€佹悳绱€佹鍗曘€佽疆鎾€佸垎绫汇€佽瘎璁恒€佹敹钘忋€佺櫥褰曘€佹敞鍐屻€佺敤鎴蜂俊鎭€佽绋嬭鍒掋€丩LM 瀵硅瘽銆佸悗鍙扮粺璁′笌鍥涚被瀹炰綋鐨勫鍒犳敼鏌ワ級 |
+| JavaScript 鏁堟灉 | 杞挱鍥俱€乼ab 閫夐」鍗°€佹暟瀛楁粴鍔ㄨ鏁般€佹悳绱㈣繃婊わ紙闃叉姈锛夈€佹湰鍦板瓨鍌紙鏀惰棌/鎼滅储鍘嗗彶/琛岀▼鑽夌锛夈€佽〃鍗曟牎楠屻€佹粴鍔ㄧ洃鍚€佹悳绱㈣仈鎯炽€丆anvas 绮掑瓙鑳屾櫙銆佸浘褰㈤獙璇佺爜銆丆anvas 鍥捐〃绛?10+ 涓?|
+| 鍔ㄧ敾 | Canvas 绮掑瓙鑳屾櫙銆乼ransition 鎮仠鍙嶉銆乤nimation 娓愬叆/鍛煎惛/娴姩/鍔犺浇楠ㄦ灦銆佽繘搴︽潯 |
+| 鎵╁睍鎶€鏈?| 鑷爺 iconfont 鍥炬爣瀛椾綋銆丆anvas 鎵嬪啓鍥捐〃銆佹湇鍔＄ LLM 璋冪敤銆丆DP 鑷姩鍖栨埅鍥句笌绔埌绔嚜娴?|
 
-### 发布链接
+### 鍙戝竷閾炬帴
 
-- 源码仓库（GitHub / Gitee）：`https://gitee.com/______/qianxun-travel`（提交前请替换为自己的公开仓库地址）
-- 在线访问（可选）：本地 `http://localhost:8080/index.html`
+- 婧愮爜浠撳簱锛圙itHub / Gitee锛夛細`https://github.com/sdgnhc/qianxun-travel`锛堟彁浜ゅ墠璇锋浛鎹负鑷繁鐨勫叕寮€浠撳簱鍦板潃锛?
+- 鍦ㄧ嚎璁块棶锛堝彲閫夛級锛氭湰鍦?`http://localhost:8080/index.html`
 
-> 路径 C 的接口服务仅在本机运行；如需要在线访问，可部署到任意支持 Node.js 的平台（服务端零第三方依赖）。
+> 璺緞 C 鐨勬帴鍙ｆ湇鍔′粎鍦ㄦ湰鏈鸿繍琛岋紱濡傞渶瑕佸湪绾胯闂紝鍙儴缃插埌浠绘剰鏀寔 Node.js 鐨勫钩鍙帮紙鏈嶅姟绔浂绗笁鏂逛緷璧栵級銆?
 
 ---
 
-## 二、技术架构
+## 浜屻€佹妧鏈灦鏋?
 
 ```
-浏览器（原生 HTML5 + CSS3 + ES6+）
-        │  fetch + Authorization: Bearer <token>
-        ▼
-Node.js 模拟接口服务（server/pxServer.js，原生 http 模块）
-        │  统一响应 { code, message, data }
-        ▼
-data/*.json（users / travels / categories / comments / favorites）—— 等同数据库，增删改写回文件
-        │
-        └── server/qianxun_llm.js → 大模型接口（OpenAI 兼容协议，密钥仅存于服务端环境变量）
+娴忚鍣紙鍘熺敓 HTML5 + CSS3 + ES6+锛?
+        鈹? fetch + Authorization: Bearer <token>
+        鈻?
+Node.js 妯℃嫙鎺ュ彛鏈嶅姟锛坰erver/pxServer.js锛屽師鐢?http 妯″潡锛?
+        鈹? 缁熶竴鍝嶅簲 { code, message, data }
+        鈻?
+data/*.json锛坲sers / travels / categories / comments / favorites锛夆€斺€?绛夊悓鏁版嵁搴擄紝澧炲垹鏀瑰啓鍥炴枃浠?
+        鈹?
+        鈹斺攢鈹€ server/qianxun_llm.js 鈫?澶фā鍨嬫帴鍙ｏ紙OpenAI 鍏煎鍗忚锛屽瘑閽ヤ粎瀛樹簬鏈嶅姟绔幆澧冨彉閲忥級
 ```
 
-- **表现层**：HTML5 语义化标签 + CSS3（Flex / Grid / 自定义属性 / 过渡与动画）+ 原生 JavaScript（ES6+ 模块化命名），未使用任何框架、UI 库或 CDN 资源。
-- **数据层**：前后端分离，页面不写死主数据，列表/详情/搜索/评论等全部由接口渲染；详情页通过 `travel-detail.html?id=xxx` 传参。
-- **鉴权层**：登录成功后服务端返回 token，前端存 `localStorage` 并在请求头携带；未登录访问管理接口返回 401，前端统一拦截并跳转登录页。
-- **智能层**：AI 行程助手由服务端转发大模型请求（兼容 OpenAI Chat Completions 协议），未配置密钥或调用失败时自动降级为离线规则版回答。
+- **琛ㄧ幇灞?*锛欻TML5 璇箟鍖栨爣绛?+ CSS3锛團lex / Grid / 鑷畾涔夊睘鎬?/ 杩囨浮涓庡姩鐢伙級+ 鍘熺敓 JavaScript锛圗S6+ 妯″潡鍖栧懡鍚嶏級锛屾湭浣跨敤浠讳綍妗嗘灦銆乁I 搴撴垨 CDN 璧勬簮銆?
+- **鏁版嵁灞?*锛氬墠鍚庣鍒嗙锛岄〉闈笉鍐欐涓绘暟鎹紝鍒楄〃/璇︽儏/鎼滅储/璇勮绛夊叏閮ㄧ敱鎺ュ彛娓叉煋锛涜鎯呴〉閫氳繃 `travel-detail.html?id=xxx` 浼犲弬銆?
+- **閴存潈灞?*锛氱櫥褰曟垚鍔熷悗鏈嶅姟绔繑鍥?token锛屽墠绔瓨 `localStorage` 骞跺湪璇锋眰澶存惡甯︼紱鏈櫥褰曡闂鐞嗘帴鍙ｈ繑鍥?401锛屽墠绔粺涓€鎷︽埅骞惰烦杞櫥褰曢〉銆?
+- **鏅鸿兘灞?*锛欰I 琛岀▼鍔╂墜鐢辨湇鍔＄杞彂澶фā鍨嬭姹傦紙鍏煎 OpenAI Chat Completions 鍗忚锛夛紝鏈厤缃瘑閽ユ垨璋冪敤澶辫触鏃惰嚜鍔ㄩ檷绾т负绂荤嚎瑙勫垯鐗堝洖绛斻€?
 
-### 目录结构
+### 鐩綍缁撴瀯
 
 ```
 travel-guide/
-├── index.html                 首页（一级）
-├── travel-list.html           攻略列表（二级）
-├── travel-detail.html         攻略详情（三级，URL 传参）
-├── search.html                高级搜索
-├── planner.html               行程规划
-├── assistant.html             AI 行程助手
-├── login.html                 登录
-├── register.html              注册
-├── my.html                    个人中心（我的）
-├── about.html                 关于我们
-├── 404.html                   页面不存在
-├── css/
-│   ├── qianxun.css            全站唯一主样式（文件名为姓名全拼前缀）
-│   ├── qianxun-admin.css      后台样式
-│   └── qianxun-iconfont.css   iconfont 图标字体类
-├── js/
-│   ├── qianxun-common.js      公共脚本（接口封装、登录态、页头页脚、动效）
-│   ├── qianxun-index.js       首页脚本
-│   ├── qianxun-list.js        列表页脚本
-│   ├── qianxun-detail.js      详情页脚本
-│   ├── qianxun-search.js      搜索页脚本
-│   ├── qianxun-planner.js     行程规划脚本
-│   ├── qianxun-assistant.js   AI 助手脚本
-│   ├── qianxun-auth.js        登录注册校验与图形验证码
-│   ├── qianxun-my.js          个人中心脚本
-│   ├── qianxun-admin.js       后台守卫与通用弹窗
-│   ├── qianxun-admin-*.js     后台各实体管理脚本
-│   ├── qianxun-admin-charts.js Canvas 图表
-│   └── qianxun-icons.js       图标路径数据（构建期使用）
-├── images/                    本地图片（自绘 SVG 插画、头像、原型稿）
-├── fonts/                     iconfont 字体文件
-├── admin/                     后台管理（index / login / travels / categories / users / comments）
-├── data/                      路径 C 的 JSON 数据（等同数据库）
-├── server/                    模拟接口服务 + LLM 调用模块
-├── tools/                     项目自用的构建与自测脚本
-├── docs/                      接口文档、数据库文档、提示词记录、测试记录、报告源码
-├── agents.md                  项目规则（命名、目录、代码风格约定）
-├── README.md                  本文件
-└── ______-______-prompt.md    提示词记录（提交前按“学号-姓名-prompt.md”重命名）
+鈹溾攢鈹€ index.html                 棣栭〉锛堜竴绾э級
+鈹溾攢鈹€ travel-list.html           鏀荤暐鍒楄〃锛堜簩绾э級
+鈹溾攢鈹€ travel-detail.html         鏀荤暐璇︽儏锛堜笁绾э紝URL 浼犲弬锛?
+鈹溾攢鈹€ search.html                楂樼骇鎼滅储
+鈹溾攢鈹€ planner.html               琛岀▼瑙勫垝
+鈹溾攢鈹€ assistant.html             AI 琛岀▼鍔╂墜
+鈹溾攢鈹€ login.html                 鐧诲綍
+鈹溾攢鈹€ register.html              娉ㄥ唽
+鈹溾攢鈹€ my.html                    涓汉涓績锛堟垜鐨勶級
+鈹溾攢鈹€ about.html                 鍏充簬鎴戜滑
+鈹溾攢鈹€ 404.html                   椤甸潰涓嶅瓨鍦?
+鈹溾攢鈹€ css/
+鈹?  鈹溾攢鈹€ qianxun.css            鍏ㄧ珯鍞竴涓绘牱寮忥紙鏂囦欢鍚嶄负濮撳悕鍏ㄦ嫾鍓嶇紑锛?
+鈹?  鈹溾攢鈹€ qianxun-admin.css      鍚庡彴鏍峰紡
+鈹?  鈹斺攢鈹€ qianxun-iconfont.css   iconfont 鍥炬爣瀛椾綋绫?
+鈹溾攢鈹€ js/
+鈹?  鈹溾攢鈹€ qianxun-common.js      鍏叡鑴氭湰锛堟帴鍙ｅ皝瑁呫€佺櫥褰曟€併€侀〉澶撮〉鑴氥€佸姩鏁堬級
+鈹?  鈹溾攢鈹€ qianxun-index.js       棣栭〉鑴氭湰
+鈹?  鈹溾攢鈹€ qianxun-list.js        鍒楄〃椤佃剼鏈?
+鈹?  鈹溾攢鈹€ qianxun-detail.js      璇︽儏椤佃剼鏈?
+鈹?  鈹溾攢鈹€ qianxun-search.js      鎼滅储椤佃剼鏈?
+鈹?  鈹溾攢鈹€ qianxun-planner.js     琛岀▼瑙勫垝鑴氭湰
+鈹?  鈹溾攢鈹€ qianxun-assistant.js   AI 鍔╂墜鑴氭湰
+鈹?  鈹溾攢鈹€ qianxun-auth.js        鐧诲綍娉ㄥ唽鏍￠獙涓庡浘褰㈤獙璇佺爜
+鈹?  鈹溾攢鈹€ qianxun-my.js          涓汉涓績鑴氭湰
+鈹?  鈹溾攢鈹€ qianxun-admin.js       鍚庡彴瀹堝崼涓庨€氱敤寮圭獥
+鈹?  鈹溾攢鈹€ qianxun-admin-*.js     鍚庡彴鍚勫疄浣撶鐞嗚剼鏈?
+鈹?  鈹溾攢鈹€ qianxun-admin-charts.js Canvas 鍥捐〃
+鈹?  鈹斺攢鈹€ qianxun-icons.js       鍥炬爣璺緞鏁版嵁锛堟瀯寤烘湡浣跨敤锛?
+鈹溾攢鈹€ images/                    鏈湴鍥剧墖锛堣嚜缁?SVG 鎻掔敾銆佸ご鍍忋€佸師鍨嬬锛?
+鈹溾攢鈹€ fonts/                     iconfont 瀛椾綋鏂囦欢
+鈹溾攢鈹€ admin/                     鍚庡彴绠＄悊锛坕ndex / login / travels / categories / users / comments锛?
+鈹溾攢鈹€ data/                      璺緞 C 鐨?JSON 鏁版嵁锛堢瓑鍚屾暟鎹簱锛?
+鈹溾攢鈹€ server/                    妯℃嫙鎺ュ彛鏈嶅姟 + LLM 璋冪敤妯″潡
+鈹溾攢鈹€ tools/                     椤圭洰鑷敤鐨勬瀯寤轰笌鑷祴鑴氭湰
+鈹溾攢鈹€ docs/                      鎺ュ彛鏂囨。銆佹暟鎹簱鏂囨。銆佹彁绀鸿瘝璁板綍銆佹祴璇曡褰曘€佹姤鍛婃簮鐮?
+鈹溾攢鈹€ agents.md                  椤圭洰瑙勫垯锛堝懡鍚嶃€佺洰褰曘€佷唬鐮侀鏍肩害瀹氾級
+鈹溾攢鈹€ README.md                  鏈枃浠?
+鈹斺攢鈹€ sdgnhc-sdgnhc-prompt.md    鎻愮ず璇嶈褰曪紙鎻愪氦鍓嶆寜鈥滃鍙?濮撳悕-prompt.md鈥濋噸鍛藉悕锛?
 ```
 
 ---
 
-## 三、本地运行步骤
+## 涓夈€佹湰鍦拌繍琛屾楠?
 
-### 1. 环境要求
+### 1. 鐜瑕佹眰
 
-- Node.js ≥ 18（已测试 v24；服务端只用 Node 内置模块，**无需 npm install**）。未安装 Node.js 时可直接双击 `start.bat`，使用项目自带的 `runtime-node.exe` 运行时
-- Chrome / Edge 等现代浏览器
+- Node.js 鈮?18锛堝凡娴嬭瘯 v24锛涙湇鍔＄鍙敤 Node 鍐呯疆妯″潡锛?*鏃犻渶 npm install**锛夈€傛湭瀹夎 Node.js 鏃跺彲鐩存帴鍙屽嚮 `start.bat`锛屼娇鐢ㄩ」鐩嚜甯︾殑 `runtime-node.exe` 杩愯鏃?
+- Chrome / Edge 绛夌幇浠ｆ祻瑙堝櫒
 
-### 2. 启动
+### 2. 鍚姩
 
-**方式一：双击 `start.bat`（推荐，无需安装 Node.js）**
+**鏂瑰紡涓€锛氬弻鍑?`start.bat`锛堟帹鑽愶紝鏃犻渶瀹夎 Node.js锛?*
 
-项目根目录自带 `runtime-node.exe`，双击 `start.bat` 即可启动服务并自动打开浏览器：<http://localhost:8080/index.html>
+椤圭洰鏍圭洰褰曡嚜甯?`runtime-node.exe`锛屽弻鍑?`start.bat` 鍗冲彲鍚姩鏈嶅姟骞惰嚜鍔ㄦ墦寮€娴忚鍣細<http://localhost:8080/index.html>
 
-**方式二：命令行（需已安装 Node.js 并加入 PATH）**
+**鏂瑰紡浜岋細鍛戒护琛岋紙闇€宸插畨瑁?Node.js 骞跺姞鍏?PATH锛?*
 
 ```bash
 node server/pxServer.js
 ```
 
-启动后访问：
+鍚姩鍚庤闂細
 
-- 前台：<http://localhost:8080/index.html>
-- 后台：<http://localhost:8080/admin/index.html>
+- 鍓嶅彴锛?http://localhost:8080/index.html>
+- 鍚庡彴锛?http://localhost:8080/admin/index.html>
 
-如提示“无法将 node 项识别为 cmdlet…”，说明 Node.js 未安装或未加入系统 PATH：可直接使用方式一，或安装 Node.js 18+ 后重开命令行窗口。
+濡傛彁绀衡€滄棤娉曞皢 node 椤硅瘑鍒负 cmdlet鈥︹€濓紝璇存槑 Node.js 鏈畨瑁呮垨鏈姞鍏ョ郴缁?PATH锛氬彲鐩存帴浣跨敤鏂瑰紡涓€锛屾垨瀹夎 Node.js 18+ 鍚庨噸寮€鍛戒护琛岀獥鍙ｃ€?
 
-如需修改端口（仅方式二可用）：
+濡傞渶淇敼绔彛锛堜粎鏂瑰紡浜屽彲鐢級锛?
 
 ```bash
 # Windows PowerShell
@@ -131,76 +131,77 @@ $env:PORT=8090; node server/pxServer.js
 PORT=8090 node server/pxServer.js
 ```
 
-### 3. 测试账号
+### 3. 娴嬭瘯璐﹀彿
 
-| 角色 | 用户名 | 密码 | 说明 |
+| 瑙掕壊 | 鐢ㄦ埛鍚?| 瀵嗙爜 | 璇存槑 |
 | --- | --- | --- | --- |
-| 管理员 | `admin` | `admin123` | 前台登录后可进入后台 |
-| 普通用户 | `zhangsan` | `123456` | 收藏、点评演示账号 |
-| 普通用户 | `lisi` | `123456` | 同上 |
+| 绠＄悊鍛?| `admin` | `admin123` | 鍓嶅彴鐧诲綍鍚庡彲杩涘叆鍚庡彴 |
+| 鏅€氱敤鎴?| `zhangsan` | `123456` | 鏀惰棌銆佺偣璇勬紨绀鸿处鍙?|
+| 鏅€氱敤鎴?| `lisi` | `123456` | 鍚屼笂 |
 
-> 密码在数据文件中以 `SHA-256(密码 + 固定盐)` 存储，不保存明文。
+> 瀵嗙爜鍦ㄦ暟鎹枃浠朵腑浠?`SHA-256(瀵嗙爜 + 鍥哄畾鐩?` 瀛樺偍锛屼笉淇濆瓨鏄庢枃銆?
 
-### 4. 开启 AI 行程助手的大模型调用（可选）
+### 4. 寮€鍚?AI 琛岀▼鍔╂墜鐨勫ぇ妯″瀷璋冪敤锛堝彲閫夛級
 
-未配置时助手使用离线规则版回答，页面仍然可用。配置环境变量后自动切换为真实大模型：
+鏈厤缃椂鍔╂墜浣跨敤绂荤嚎瑙勫垯鐗堝洖绛旓紝椤甸潰浠嶇劧鍙敤銆傞厤缃幆澧冨彉閲忓悗鑷姩鍒囨崲涓虹湡瀹炲ぇ妯″瀷锛?
 
 ```bash
 # Windows PowerShell
 $env:LLM_API_KEY="sk-xxxx"
-$env:LLM_BASE_URL="https://api.deepseek.com"   # 默认值，可换成其他 OpenAI 兼容服务
-$env:LLM_MODEL="deepseek-chat"                 # 默认值
+$env:LLM_BASE_URL="https://api.deepseek.com"   # 榛樿鍊硷紝鍙崲鎴愬叾浠?OpenAI 鍏煎鏈嶅姟
+$env:LLM_MODEL="deepseek-chat"                 # 榛樿鍊?
 node server/pxServer.js
 ```
 
-密钥只存在于服务端进程环境变量中，前端代码与页面里不出现任何密钥。
+瀵嗛挜鍙瓨鍦ㄤ簬鏈嶅姟绔繘绋嬬幆澧冨彉閲忎腑锛屽墠绔唬鐮佷笌椤甸潰閲屼笉鍑虹幇浠讳綍瀵嗛挜銆?
 
 ---
 
-## 四、接口一览（详见 `docs/______-______-interface.md`）
+## 鍥涖€佹帴鍙ｄ竴瑙堬紙璇﹁ `docs/sdgnhc-sdgnhc-interface.md`锛?
 
-| 模块 | 接口 |
+| 妯″潡 | 鎺ュ彛 |
 | --- | --- |
-| 攻略 | `GET /api/travels`、`GET /api/travels/search`、`GET /api/travels/:id`、`GET /api/travels/rank`、`GET /api/travels/banners` |
-| 分类 | `GET /api/categories` |
-| 评论 | `GET /api/comments`、`POST /api/comments` |
-| 用户 | `POST /api/user/login`、`POST /api/user/register`、`GET /api/user/info`、`PUT /api/user/profile`、`POST /api/user/logout` |
-| 收藏 | `GET /api/favorites`、`POST /api/favorites`、`DELETE /api/favorites/:travelId` |
-| 行程 / AI | `POST /api/planner`、`POST /api/llm/chat` |
-| 后台 | `GET /api/admin/stat/overview`、`GET/POST /api/admin/{travels,categories,users,comments}`、`PUT/DELETE /api/admin/{实体}/:id` |
+| 鏀荤暐 | `GET /api/travels`銆乣GET /api/travels/search`銆乣GET /api/travels/:id`銆乣GET /api/travels/rank`銆乣GET /api/travels/banners` |
+| 鍒嗙被 | `GET /api/categories` |
+| 璇勮 | `GET /api/comments`銆乣POST /api/comments` |
+| 鐢ㄦ埛 | `POST /api/user/login`銆乣POST /api/user/register`銆乣GET /api/user/info`銆乣PUT /api/user/profile`銆乣POST /api/user/logout` |
+| 鏀惰棌 | `GET /api/favorites`銆乣POST /api/favorites`銆乣DELETE /api/favorites/:travelId` |
+| 琛岀▼ / AI | `POST /api/planner`銆乣POST /api/llm/chat` |
+| 鍚庡彴 | `GET /api/admin/stat/overview`銆乣GET/POST /api/admin/{travels,categories,users,comments}`銆乣PUT/DELETE /api/admin/{瀹炰綋}/:id` |
 
-所有接口统一返回：
+鎵€鏈夋帴鍙ｇ粺涓€杩斿洖锛?
 
 ```json
 { "code": 0, "message": "ok", "data": {} }
 ```
 
-未登录访问需要鉴权的接口返回 HTTP 401：
+鏈櫥褰曡闂渶瑕侀壌鏉冪殑鎺ュ彛杩斿洖 HTTP 401锛?
 
 ```json
-{ "code": 401, "message": "未登录或登录已过期", "data": null }
+{ "code": 401, "message": "鏈櫥褰曟垨鐧诲綍宸茶繃鏈?, "data": null }
 ```
 
 ---
 
-## 五、构建与自测脚本（开发期使用，运行项目时不需要）
+## 浜斻€佹瀯寤轰笌鑷祴鑴氭湰锛堝紑鍙戞湡浣跨敤锛岃繍琛岄」鐩椂涓嶉渶瑕侊級
 
-| 脚本 | 作用 |
+| 鑴氭湰 | 浣滅敤 |
 | --- | --- |
-| `node tools/buildImages.js` | 生成攻略封面、分类插画与原型稿 SVG |
-| `node tools/buildIcons.js` | 由 `tools/icons.js` 生成 `images/icon-*.svg` |
-| `python tools/build_iconfont.py` | 由图标路径生成 iconfont 字体（需 fontTools），同时刷新图标 SVG |
-| `node tools/buildAdminPages.js` | 由 `docs/_admin-template.html` 生成后台管理页面 |
-| `node tools/capture.js tasks.json` | 使用 CDP 驱动 Edge 无头模式批量截图 |
+| `node tools/buildImages.js` | 鐢熸垚鏀荤暐灏侀潰銆佸垎绫绘彃鐢讳笌鍘熷瀷绋?SVG |
+| `node tools/buildIcons.js` | 鐢?`tools/icons.js` 鐢熸垚 `images/icon-*.svg` |
+| `python tools/build_iconfont.py` | 鐢卞浘鏍囪矾寰勭敓鎴?iconfont 瀛椾綋锛堥渶 fontTools锛夛紝鍚屾椂鍒锋柊鍥炬爣 SVG |
+| `node tools/buildAdminPages.js` | 鐢?`docs/_admin-template.html` 鐢熸垚鍚庡彴绠＄悊椤甸潰 |
+| `node tools/capture.js tasks.json` | 浣跨敤 CDP 椹卞姩 Edge 鏃犲ご妯″紡鎵归噺鎴浘 |
 
-自测记录见 `docs/______-______-test.md`（31 项端到端测试全部通过）。
+鑷祴璁板綍瑙?`docs/sdgnhc-sdgnhc-test.md`锛?1 椤圭鍒扮娴嬭瘯鍏ㄩ儴閫氳繃锛夈€?
 
 ---
 
-## 六、规范说明
+## 鍏€佽鑼冭鏄?
 
-- 类名、变量、函数统一以本人姓名拼音前缀开头：CSS 类名 `qx-*`、JS 变量与函数 `qx*`（如 `qxApi`、`qxUtil`、`qianxunRead`）、数据表 `*` 对应 JSON 文件 `users/travels/categories/comments/favorites`。
-- 样式文件名为姓名全拼：`css/qianxun.css`。
-- 每个源码文件头部注释包含姓名、学号与时间。
-- 图片、字体、图标全部本地化，无任何 CDN 引用。
-- 项目规则详见 `agents.md`。
+- 绫诲悕銆佸彉閲忋€佸嚱鏁扮粺涓€浠ユ湰浜哄鍚嶆嫾闊冲墠缂€寮€澶达細CSS 绫诲悕 `qx-*`銆丣S 鍙橀噺涓庡嚱鏁?`qx*`锛堝 `qxApi`銆乣qxUtil`銆乣qianxunRead`锛夈€佹暟鎹〃 `*` 瀵瑰簲 JSON 鏂囦欢 `users/travels/categories/comments/favorites`銆?
+- 鏍峰紡鏂囦欢鍚嶄负濮撳悕鍏ㄦ嫾锛歚css/qianxun.css`銆?
+- 姣忎釜婧愮爜鏂囦欢澶撮儴娉ㄩ噴鍖呭惈濮撳悕銆佸鍙蜂笌鏃堕棿銆?
+- 鍥剧墖銆佸瓧浣撱€佸浘鏍囧叏閮ㄦ湰鍦板寲锛屾棤浠讳綍 CDN 寮曠敤銆?
+- 椤圭洰瑙勫垯璇﹁ `agents.md`銆?
+

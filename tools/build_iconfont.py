@@ -1,6 +1,6 @@
 """
  * 千寻旅记 · iconfont 字体构建（开发期脚本，需 fontTools）
- * 姓名：______  学号：______  时间：2026-12-10
+ * 姓名：林润臣  学号：24001010712  时间：2026-12-10
  *
  * 说明：把 tools/icons.js 中的手工描边路径展开为填充轮廓，写成 TrueType 图标字体，
 运行结果为 public/fonts/qianxun-iconfont.ttf 与 public/css/qianxun-iconfont.css，

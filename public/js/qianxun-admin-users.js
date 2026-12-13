@@ -1,6 +1,6 @@
 /*!
  * 千寻旅记 · 后台用户管理
- * 姓名：______  学号：______  时间：2026-12-06
+ * 姓名：林润臣  学号：24001010712  时间：2026-12-06
  * 接口：GET/POST /api/admin/users、PUT/DELETE /api/admin/users/:id
  */
 'use strict';
